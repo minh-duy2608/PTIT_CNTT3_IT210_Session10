@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sach cong viec</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="bi bi-list-task me-2"></i>
+                Quan ly cong viec
+            </h1>
+            <a href="/tasks/form" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>
+                Them moi
+            </a>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            <i class="bi bi-check-circle me-2"></i>
+            <span th:text="${successMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        
+        <!-- Task Table -->
+        <div class="card">
+            <div class="card-body p-0">
+                <table th:if="${not #lists.isEmpty(tasks)}" class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ma cong viec</th>
+                            <th>Ten cong viec</th>
+                            <th>Ngay hoan thanh</th>
+                            <th>Muc do uu tien</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="task : ${tasks}">
+                            <td>
+                                <code th:text="${task.id}" class="text-primary">TASK001</code>
+                            </td>
+                            <td th:text="${task.title}" class="fw-semibold">Ten cong viec</td>
+                            <td th:text="${#dates.format(task.deadline, 'dd/MM/yyyy')}">01/01/2024</td>
+                            <td>
+                                <span th:if="${task.priority == 'HIGH'}" class="badge bg-danger" th:text="${task.priority}">HIGH</span>
+                                <span th:if="${task.priority == 'MEDIUM'}" class="badge bg-warning text-dark" th:text="${task.priority}">MEDIUM</span>
+                                <span th:if="${task.priority == 'LOW'}" class="badge bg-success" th:text="${task.priority}">LOW</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div th:if="${#lists.isEmpty(tasks)}" class="text-center py-5">
+                    <i class="bi bi-inbox display-4 text-muted"></i>
+                    <h5 class="text-muted mt-3">Chua co cong viec nao</h5>
+                    <p class="text-muted mb-3">Bam "Them moi" de bat dau</p>
+                    <a href="/tasks/form" class="btn btn-outline-primary">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Them cong viec dau tien
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
